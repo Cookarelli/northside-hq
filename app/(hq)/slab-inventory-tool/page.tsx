@@ -12,10 +12,10 @@ export default async function SlabInventoryPage({searchParams}:{searchParams:Pro
     try{record=await lookupSlab(sku);}
     catch(e){error=e instanceof Error?e.message:'Could not verify the intake.';}
   }
-  return <main>
+  return <>
     <section className="panel">
       <p className="brand-word">NORTHSIDE HQ / OPERATIONS</p>
-      <h1>Slab Inventory Tool</h1>
+      <h2>Shopify reconciliation</h2>
       <p>Inventory reconciliation — protected rollout preview.</p>
       <p className="muted">Product creation, editing, printing and publishing remain disabled here until the existing intake records and photographs are migrated and tested.</p>
       <form action="/slab-inventory-tool" method="get">
@@ -41,5 +41,5 @@ export default async function SlabInventoryPage({searchParams}:{searchParams:Pro
       <p><a href={'https://admin.shopify.com/store/9i3hnb-jw/products/'+record.productId} target="_blank" rel="noreferrer">Inspect existing product in Shopify</a></p>
       <p className="muted">Registered codes do not prove physical printing, scanning, or channel publication.</p>
     </section>}
-  </main>;
+  </>;
 }
